@@ -1,0 +1,110 @@
+.container-main-d {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    margin: 100px 0;
+    /* font-size: 2rem; */
+}
+.header-d {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user {
+    width: 100px;
+    height: 120px;
+    border: 6px solid;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: lightgray;
+}
+.user div:first-child {
+    width: 60px;
+    height: 60px;
+    background-color: black;
+    border-radius: 50%;
+}
+.user div:last-child {
+    width: 120px;
+    height: 64px;
+    background-color: black;
+    border-radius: 50% 50% 0 0 / 50% 50% 0 0;
+}
+.settings {
+    font-size: 3rem;
+    cursor: pointer;
+}
+.user-info-d h1 {
+    margin: 8px 0 2px;
+    color: #111;
+    font-style: italic;
+}
+.user-info-d p {
+    color: #777;
+    font-size: .6rem;
+    margin-bottom: 80px;
+}
+.section-d {
+    margin-top: 26px;
+}
+.section-d h2 {
+    margin-bottom: 10px;
+    color: #111;
+}
+.scroll-row-d {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+}
+.card-d {
+    min-width: 160px;
+    /* background: #fff; */
+    background: #f4f4f4;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    border-top: 4px solid #ff9800; /* ORANGE ACCENT */
+}
+.card-title-d {
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #111;
+}
+.card-sub-d {
+    font-size: 12px;
+    color: #777;
+}
+.plan-d {
+    margin-top: 24px;
+    background: #111;
+    color: #fff;
+    padding: 14px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+.subs-header-d {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.cta-d {
+    font-size: 1rem;
+    color: #e53935;
+    text-decoration: none;
+    font-weight: bold;
+}
+.cta-d:hover {
+    text-decoration: underline;
+}
+.active-d {
+    color: #2e7d32;
+    font-weight: bold;
+}
+.warning-d {
+    color: #e53935;
+}

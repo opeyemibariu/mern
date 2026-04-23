@@ -1,0 +1,12 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.pad {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+.active {
+    color: red;
+}

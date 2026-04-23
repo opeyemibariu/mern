@@ -1,0 +1,136 @@
+.line3 {
+    margin: 140px 0 40px 0;
+}
+.mid-div {
+    height: 600px;
+    display: flex;
+    justify-content: space-between;
+    font-family: monospace;
+}
+.mid-div > div:first-child {
+    flex: 1; overflow-y: auto;
+}
+.mid-div > div:first-child {
+    flex: 1; overflow-y: auto;
+}
+.mid-div > div:first-child > h1 {
+    border-bottom: 2px solid black;
+}
+.mid-div > div:first-child > div {
+    padding: 8px 0;
+}
+.mid-div > div:first-child > div > div {
+    display: flex; gap: 6px; margin-bottom: 6px;
+}
+.v-divider {
+    height: inherit;
+    background-color: black;
+    width: 6px;
+    align-self: center;
+    margin: 0 30px;
+    border-radius: 10px;
+}
+.divider {
+    height: 6px;
+    background-color: black;
+}
+.card {
+    flex: 1;
+    height: 60px;
+    background-color: orangered;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.6rem;
+    font-weight: bold;
+    text-align: center;
+    gap: 4px;
+}
+.card > p {
+    background-color: white; width: 6px; height: 6px; margin-bottom: -2.6px; border-radius: 50%;
+}
+.category {
+    flex: 1; overflow-y: auto;
+}
+.category > h1 {
+    border-bottom: 2px solid black; text-align: right;
+}
+.category > div {
+    padding: 8px 0;
+}
+.category > div > div {
+    display:  flex; gap: 6px; margin-bottom: 6px;
+}
+.card-2 {
+    flex: 1;
+    height: 80px;
+    background-color: orange;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    font-weight: bold;
+    text-align: center;
+}
+.read-more {
+    background-color: black;
+    color: orange;
+    padding: 0 0 140px 0;
+}
+.read-more > div {
+    font-family: monospace; height: inherit; display: flex; flex-direction: column;
+}
+.read-more > div > div:not(:first-child) {
+    display: flex; flex: 1;
+}
+.read-more > div > div > div {
+    flex: 1;
+}
+.read-more > div > div > div > h2 {
+    margin-bottom: 24px;
+}
+.read-more > div > div > div > p {
+    color: green;
+}
+.logo-container {
+    display: flex; flex-direction: row; justify-content: center; align-items: center; margin: 20px 0 100px 0;
+}
+.one {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+}
+.one p {
+    font-family: Roboto;
+}
+.one p:first-of-type {
+    font-size: 4rem;
+    position: absolute;
+    color: orange;
+}
+.one p:nth-of-type(2) {
+    font-size: 3rem;
+    position: absolute;
+    transform: translateX(-4px);
+    color: red;
+}
+.one p:nth-of-type(3) {
+    font-size: 1.8rem;
+    position: absolute;
+    font-family: monospace;
+    transform: translate(0px, 3px);
+    color: green;
+}
+.before-footer {
+    background-color: black;
+}
+.before-footer div {
+    margin: 0 auto; height: 4px; border-radius: 10px; max-width: 800px; width: 100%; background-color: white;
+}

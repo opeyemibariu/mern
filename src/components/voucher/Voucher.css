@@ -1,0 +1,79 @@
+.container-v {
+    /* background: #f5f5f5; */
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+    margin-top: 100px;
+}
+.container-v > h1 {
+    font-family: monospace;
+    margin-bottom: 16px;
+}
+.row-v {
+    display: flex;
+    gap: 6px;
+}
+.voucher-card-v {
+    width: 280px;
+    /* background: #fff; */
+    background: lightgray;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    position: relative;
+    overflow: hidden;
+}
+.voucher-card-v::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 6px;
+    width: 100%;
+    background: #ff9800;
+}
+.voucher-card-v .discount {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #e53935;
+    color: #fff;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 20px;
+}
+.voucher-card-v .title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #111;
+    margin-bottom: 8px;
+}
+.voucher-card-v .price-label {
+    font-size: 12px;
+    color: #777;
+}
+.voucher-card-v .price {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2e7d32;
+    margin: 6px 0;
+}
+.voucher-card-v .coins {
+    font-size: 14px;
+    color: #2e7d32;
+}
+.voucher-card-v .btn {
+    margin-top: 12px;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #111;
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.voucher-card-v .btn:hover {
+    background: #333;
+}
