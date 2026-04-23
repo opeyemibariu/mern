@@ -228,3 +228,34 @@
 .disappear-me {
   display: none;
 }
+
+.header-login-btn {
+  padding: 8px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.header-login-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.header-register-btn {
+  padding: 8px 18px;
+  background: var(--primary);
+  color: white;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.header-register-btn:hover {
+  background: #3730A3;
+}

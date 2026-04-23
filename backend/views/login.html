@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Subforme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #4F46E5; --primary-dark: #3730A3; --primary-light: #EEF2FF;
+      --bg: #F8FAFC; --surface: #fff;
+      --text: #0F172A; --text-2: #64748B;
+      --border: #E2E8F0; --error: #EF4444;
+      --r: 12px; --r-sm: 8px; --r-full: 9999px;
+      --shadow: 0 4px 12px rgba(0,0,0,.08); --shadow-lg: 0 10px 30px rgba(0,0,0,.10);
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    a { text-decoration: none; color: inherit; }
+
+    /* NAV */
+    .nav { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: 1200px; margin: auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .logo-wrap { display: flex; align-items: center; gap: 8px; }
+    .logo-box { width: 36px; height: 36px; background: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 1.1rem; }
+    .logo-text { font-size: 1.15rem; font-weight: 700; letter-spacing: -.5px; }
+    .logo-text span { color: var(--primary); }
+    .nav-link { font-size: .875rem; color: var(--text-2); }
+    .nav-link:hover { color: var(--primary); }
+
+    /* CONTENT */
+    .page { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 24px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 36px; width: 100%; max-width: 400px; box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
+    .card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--primary), #7C3AED); }
+    .card-title { font-size: 1.4rem; font-weight: 800; letter-spacing: -.5px; margin-bottom: 4px; }
+    .card-sub { font-size: .875rem; color: var(--text-2); margin-bottom: 28px; }
+    .input-group { margin-bottom: 16px; }
+    .input-group label { display: block; font-size: .82rem; font-weight: 600; margin-bottom: 6px; }
+    .input-group input { width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: var(--r-sm); font-size: .9rem; font-family: inherit; background: var(--bg); outline: none; transition: .15s; }
+    .input-group input:focus { border-color: var(--primary); background: var(--surface); }
+    .submit-btn { width: 100%; padding: 13px; background: var(--primary); color: #fff; border: none; border-radius: var(--r-sm); font-size: .95rem; font-weight: 700; cursor: pointer; font-family: inherit; transition: .2s; margin-top: 4px; }
+    .submit-btn:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(79,70,229,.3); }
+    .extra { margin-top: 20px; text-align: center; font-size: .82rem; color: var(--text-2); }
+    .extra a { color: var(--primary); font-weight: 600; }
+    .extra a:hover { text-decoration: underline; }
+    .divider { display: flex; align-items: center; gap: 10px; margin: 20px 0; color: var(--text-2); font-size: .78rem; }
+    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="logo-wrap">
+        <div class="logo-box">S</div>
+        <span class="logo-text"><span>Sub</span>forme</span>
+      </a>
+      <a href="/register" class="nav-link">No account? Register →</a>
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="card">
+      <h2 class="card-title">Welcome back</h2>
+      <p class="card-sub">Login to access your subscriptions and codes.</p>
+
+      <form action="/api/v1/auth/login" method="POST">
+        <div class="input-group">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="you@email.com" required />
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="Your password" required />
+        </div>
+        <button type="submit" class="submit-btn">Login</button>
+      </form>
+
+      <div class="divider">or</div>
+
+      <div class="extra">
+        <p>Forgot password? <a href="#">Reset it here</a></p>
+      </div>
+      <div class="extra" style="margin-top:10px;">
+        <p>Don't have an account? <a href="/register">Register</a></p>
+      </div>
+      <div class="extra" style="margin-top:10px;">
+        <p>Are you a provider? <a href="/vendor-login">Vendor login →</a></p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Providers — Subforme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #4F46E5; --primary-dark: #3730A3; --primary-light: #EEF2FF;
+      --accent: #F97316; --accent-light: #FFF7ED;
+      --bg: #F8FAFC; --surface: #fff;
+      --text: #0F172A; --text-2: #64748B; --text-3: #94A3B8;
+      --border: #E2E8F0;
+      --success: #22C55E; --success-light: #F0FDF4;
+      --r: 12px; --r-full: 9999px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.06); --shadow: 0 4px 12px rgba(0,0,0,.08);
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); }
+    a { text-decoration: none; color: inherit; }
+    .nav { background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+    .nav-inner { max-width: 1200px; margin: auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo-wrap { display: flex; align-items: center; gap: 8px; }
+    .logo-box { width: 36px; height: 36px; background: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 1.1rem; }
+    .logo-text { font-size: 1.15rem; font-weight: 700; letter-spacing: -.5px; }
+    .logo-text span { color: var(--primary); }
+    .nav-right { display: flex; gap: 8px; }
+    .btn-outline { padding: 8px 18px; border: 1px solid var(--border); border-radius: var(--r-full); font-size: .875rem; font-weight: 600; color: var(--text-2); transition: .15s; }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-fill { padding: 8px 18px; background: var(--primary); color: #fff; border-radius: var(--r-full); font-size: .875rem; font-weight: 600; transition: .15s; }
+    .btn-fill:hover { background: var(--primary-dark); }
+
+    .hero { background: var(--surface); border-bottom: 1px solid var(--border); padding: 60px 24px 48px; }
+    .hero-inner { max-width: 1200px; margin: auto; }
+    .hero-tag { display: inline-block; background: var(--primary-light); color: var(--primary); font-size: .72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 4px 12px; border-radius: var(--r-full); margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -.5px; margin-bottom: 10px; }
+    .hero p { font-size: .95rem; color: var(--text-2); line-height: 1.7; max-width: 520px; margin-bottom: 24px; }
+    .search-bar { display: flex; gap: 0; max-width: 440px; }
+    .search-bar input { flex: 1; padding: 11px 16px; border: 1px solid var(--border); border-right: none; border-radius: var(--r) 0 0 var(--r); font-size: .9rem; font-family: inherit; background: var(--bg); outline: none; transition: .15s; }
+    .search-bar input:focus { border-color: var(--primary); background: var(--surface); }
+    .search-btn { padding: 11px 20px; background: var(--primary); color: #fff; border: none; border-radius: 0 var(--r) var(--r) 0; font-size: .875rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+
+    .container { max-width: 1200px; margin: 40px auto; padding: 0 24px 80px; }
+
+    .filter-row { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+    .filter-chip { padding: 7px 16px; border: 1px solid var(--border); border-radius: var(--r-full); font-size: .82rem; font-weight: 500; cursor: pointer; transition: .15s; background: var(--surface); color: var(--text-2); }
+    .filter-chip:hover, .filter-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .providers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .provider-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow-sm); transition: .2s; }
+    .provider-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+    .card-banner { height: 88px; display: flex; align-items: center; justify-content: center; font-size: 2.8rem; }
+    .card-body { padding: 16px; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .provider-name { font-weight: 700; font-size: .95rem; }
+    .provider-rating { font-size: .78rem; color: var(--accent); font-weight: 600; }
+    .provider-category { font-size: .75rem; color: var(--text-3); margin-bottom: 10px; }
+    .bundle-row { display: flex; align-items: center; justify-content: space-between; background: var(--bg); border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; }
+    .bundle-name { font-size: .82rem; font-weight: 500; }
+    .bundle-price { font-size: .85rem; font-weight: 700; color: var(--primary); }
+    .buy-btn { width: 100%; padding: 10px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: .875rem; font-weight: 700; cursor: pointer; font-family: inherit; transition: .2s; }
+    .buy-btn:hover { background: var(--primary-dark); }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="logo-wrap">
+        <div class="logo-box">S</div>
+        <span class="logo-text"><span>Sub</span>forme</span>
+      </a>
+      <div class="nav-right">
+        <a href="/login" class="btn-outline">Login</a>
+        <a href="/register" class="btn-fill">Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">All Providers</div>
+      <h1>Browse Service Providers</h1>
+      <p>Find a provider you love, buy a prepaid bundle in Naira, and show up stress-free every time.</p>
+      <div class="search-bar">
+        <input type="text" placeholder="Search providers…" id="searchInput" oninput="filterCards()" />
+        <button class="search-btn">Search</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="filter-row">
+      <button class="filter-chip active" onclick="setFilter('all', this)">All</button>
+      <button class="filter-chip" onclick="setFilter('food', this)">🍽️ Food</button>
+      <button class="filter-chip" onclick="setFilter('cafe', this)">☕ Cafe</button>
+      <button class="filter-chip" onclick="setFilter('auto', this)">🚗 Auto</button>
+      <button class="filter-chip" onclick="setFilter('groceries', this)">🛒 Groceries</button>
+      <button class="filter-chip" onclick="setFilter('beauty', this)">💅 Beauty</button>
+    </div>
+
+    <div class="providers-grid" id="grid">
+
+      <div class="provider-card" data-cat="food">
+        <div class="card-banner" style="background:#FEF3C7;">🍽️</div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="provider-name">Captain Cook</span>
+            <span class="provider-rating">★ 4.8</span>
+          </div>
+          <div class="provider-category">Food &amp; Dining · Lekki, Lagos</div>
+          <div class="bundle-row">
+            <span class="bundle-name">5 Meals</span>
+            <span class="bundle-price">₦9,500</span>
+          </div>
+          <button class="buy-btn" onclick="window.location.href='/register'">Buy Bundle</button>
+        </div>
+      </div>
+
+      <div class="provider-card" data-cat="cafe">
+        <div class="card-banner" style="background:#F0FDF4;">☕</div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="provider-name">Meemah Cafe</span>
+            <span class="provider-rating">★ 4.9</span>
+          </div>
+          <div class="provider-category">Cafe &amp; Workspace · VI, Lagos</div>
+          <div class="bundle-row">
+            <span class="bundle-name">Monthly Pass</span>
+            <span class="bundle-price">₦18,000</span>
+          </div>
+          <button class="buy-btn" onclick="window.location.href='/register'">Buy Bundle</button>
+        </div>
+      </div>
+
+      <div class="provider-card" data-cat="auto">
+        <div class="card-banner" style="background:#EEF2FF;">🚗</div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="provider-name">Sparkle Auto Wash</span>
+            <span class="provider-rating">★ 4.6</span>
+          </div>
+          <div class="provider-category">Auto Services · Ikeja, Lagos</div>
+          <div class="bundle-row">
+            <span class="bundle-name">4 Car Washes</span>
+            <span class="bundle-price">₦12,000</span>
+          </div>
+          <button class="buy-btn" onclick="window.location.href='/register'">Buy Bundle</button>
+        </div>
+      </div>
+
+      <div class="provider-card" data-cat="groceries">
+        <div class="card-banner" style="background:#FFF7ED;">🛒</div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="provider-name">FreshBay Market</span>
+            <span class="provider-rating">★ 4.7</span>
+          </div>
+          <div class="provider-category">Groceries · Surulere, Lagos</div>
+          <div class="bundle-row">
+            <span class="bundle-name">Weekly Grocery</span>
+            <span class="bundle-price">₦25,000</span>
+          </div>
+          <button class="buy-btn" onclick="window.location.href='/register'">Buy Bundle</button>
+        </div>
+      </div>
+
+      <div class="provider-card" data-cat="beauty">
+        <div class="card-banner" style="background:#FDF2F8;">💅</div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="provider-name">The Glam Studio</span>
+            <span class="provider-rating">★ 4.9</span>
+          </div>
+          <div class="provider-category">Beauty &amp; Nails · Yaba, Lagos</div>
+          <div class="bundle-row">
+            <span class="bundle-name">Monthly Beauty</span>
+            <span class="bundle-price">₦20,000</span>
+          </div>
+          <button class="buy-btn" onclick="window.location.href='/register'">Buy Bundle</button>
+        </div>
+      </div>
+
+      <div class="provider-card" data-cat="food">
+        <div class="card-banner" style="background:#FEF9C3;">🍜</div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="provider-name">Mama's Kitchen</span>
+            <span class="provider-rating">★ 4.7</span>
+          </div>
+          <div class="provider-category">Food &amp; Dining · Abuja</div>
+          <div class="bundle-row">
+            <span class="bundle-name">10 Meals</span>
+            <span class="bundle-price">₦17,000</span>
+          </div>
+          <button class="buy-btn" onclick="window.location.href='/register'">Buy Bundle</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    let currentFilter = 'all'
+    function setFilter(cat, el) {
+      currentFilter = cat
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'))
+      el.classList.add('active')
+      filterCards()
+    }
+    function filterCards() {
+      const q = document.getElementById('searchInput').value.toLowerCase()
+      document.querySelectorAll('.provider-card').forEach(card => {
+        const name = card.querySelector('.provider-name').textContent.toLowerCase()
+        const matchCat = currentFilter === 'all' || card.dataset.cat === currentFilter
+        const matchQ = name.includes(q)
+        card.style.display = matchCat && matchQ ? '' : 'none'
+      })
+    }
+  </script>
+</body>
+</html>

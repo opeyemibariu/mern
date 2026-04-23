@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQs — Subforme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #4F46E5; --primary-dark: #3730A3; --primary-light: #EEF2FF;
+      --bg: #F8FAFC; --surface: #fff;
+      --text: #0F172A; --text-2: #64748B;
+      --border: #E2E8F0;
+      --r: 12px; --r-full: 9999px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.06);
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); }
+    a { text-decoration: none; color: inherit; }
+    .nav { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: 1200px; margin: auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .logo-wrap { display: flex; align-items: center; gap: 8px; }
+    .logo-box { width: 36px; height: 36px; background: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 1.1rem; }
+    .logo-text { font-size: 1.15rem; font-weight: 700; letter-spacing: -.5px; }
+    .logo-text span { color: var(--primary); }
+    .nav-links { display: flex; gap: 8px; }
+    .btn-outline { padding: 8px 18px; border: 1px solid var(--border); border-radius: var(--r-full); font-size: .875rem; font-weight: 600; color: var(--text-2); transition: .15s; }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-fill { padding: 8px 18px; background: var(--primary); color: #fff; border-radius: var(--r-full); font-size: .875rem; font-weight: 600; transition: .15s; }
+    .btn-fill:hover { background: var(--primary-dark); }
+
+    .hero { background: var(--surface); border-bottom: 1px solid var(--border); padding: 60px 24px; text-align: center; }
+    .hero-tag { display: inline-block; background: var(--primary-light); color: var(--primary); font-size: .72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 4px 12px; border-radius: var(--r-full); margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -.5px; margin-bottom: 12px; }
+    .hero p { font-size: .95rem; color: var(--text-2); max-width: 480px; margin: auto; line-height: 1.7; }
+
+    .container { max-width: 700px; margin: 48px auto; padding: 0 24px 80px; }
+
+    .faq-section { margin-bottom: 40px; }
+    .faq-section-title { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text-2); padding: 0 0 12px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+
+    details { border-bottom: 1px solid var(--border); }
+    details:last-child { border-bottom: none; }
+    summary { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; font-size: .95rem; font-weight: 600; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 1.2rem; font-weight: 400; color: var(--text-2); flex-shrink: 0; transition: .2s; }
+    details[open] summary::after { content: "−"; }
+    .faq-body { font-size: .9rem; color: var(--text-2); line-height: 1.7; padding: 0 0 18px; }
+
+    .cta { background: var(--primary); border-radius: var(--r); padding: 36px; text-align: center; margin-top: 48px; }
+    .cta h3 { font-size: 1.25rem; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .cta p { font-size: .875rem; color: rgba(255,255,255,.75); margin-bottom: 20px; }
+    .cta a { display: inline-block; padding: 11px 24px; background: #fff; color: var(--primary); border-radius: var(--r-full); font-weight: 700; font-size: .9rem; }
+    .cta a:hover { opacity: .9; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="logo-wrap">
+        <div class="logo-box">S</div>
+        <span class="logo-text"><span>Sub</span>forme</span>
+      </a>
+      <div class="nav-links">
+        <a href="/login" class="btn-outline">Login</a>
+        <a href="/register" class="btn-fill">Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-tag">Support</div>
+    <h1>Frequently Asked Questions</h1>
+    <p>Everything you need to know about Subforme. Can't find what you're looking for? <a href="#" style="color:var(--primary); font-weight:600;">Contact us</a>.</p>
+  </div>
+
+  <div class="container">
+
+    <div class="faq-section">
+      <div class="faq-section-title">General</div>
+      <details>
+        <summary>What is Subforme?</summary>
+        <p class="faq-body">Subforme is a prepaid service codes platform. Customers pay their favourite local providers upfront in Naira, receive single-use codes by email, and present those codes at the point of service. No transfers on the day. No network failures. No stress.</p>
+      </details>
+      <details>
+        <summary>Who is Subforme for?</summary>
+        <p class="faq-body">Subforme is for anyone who uses recurring local services — restaurants, cafes, auto shops, groceries, salons, and more — and wants to remove the payment friction from every visit.</p>
+      </details>
+      <details>
+        <summary>Is Subforme free to use?</summary>
+        <p class="faq-body">Registration is completely free. You only pay when you choose to prepay a service bundle with a provider.</p>
+      </details>
+    </div>
+
+    <div class="faq-section">
+      <div class="faq-section-title">Service Codes</div>
+      <details>
+        <summary>How are codes delivered?</summary>
+        <p class="faq-body">Codes are sent to your registered email address. Delivery typically takes under 2 minutes after successful payment. You can also view and copy codes from your Subforme dashboard at any time.</p>
+      </details>
+      <details>
+        <summary>Can I share my codes with someone else?</summary>
+        <p class="faq-body">Codes are single-use and tied to your account, but you can choose to give a code to another person to use — for example a friend or family member visiting on your behalf.</p>
+      </details>
+      <details>
+        <summary>What happens if I lose my code?</summary>
+        <p class="faq-body">Don't worry. All your codes are saved in your Subforme dashboard under the "Subscriptions" page. Just log in and copy the code from there.</p>
+      </details>
+      <details>
+        <summary>Do codes expire?</summary>
+        <p class="faq-body">Expiry depends on the provider's terms. Each code in your dashboard shows its validity status clearly. Check the provider's bundle details before purchasing.</p>
+      </details>
+    </div>
+
+    <div class="faq-section">
+      <div class="faq-section-title">Payments &amp; Refunds</div>
+      <details>
+        <summary>What payment methods are accepted?</summary>
+        <p class="faq-body">We accept bank transfers and card payments in Nigerian Naira (₦). All transactions are processed securely.</p>
+      </details>
+      <details>
+        <summary>Can I get a refund on unused codes?</summary>
+        <p class="faq-body">Refund eligibility depends on whether the code has been issued to a provider. Please contact support within 24 hours of purchase for unused code refunds.</p>
+      </details>
+      <details>
+        <summary>What are Coins?</summary>
+        <p class="faq-body">Coins are a bonus reward currency you earn through certain activities on Subforme. They can be redeemed for discount vouchers on the Voucher page. Coins have no cash value and cannot be withdrawn.</p>
+      </details>
+    </div>
+
+    <div class="faq-section">
+      <div class="faq-section-title">For Providers</div>
+      <details>
+        <summary>How do I list my business on Subforme?</summary>
+        <p class="faq-body">Provider accounts are created by the Subforme team. Contact us at hello@subforme.com to get started. We'll set up your dashboard and service listings.</p>
+      </details>
+      <details>
+        <summary>How do providers get paid?</summary>
+        <p class="faq-body">Providers receive payouts based on the number of codes redeemed at their location. Payouts are processed weekly to your registered bank account.</p>
+      </details>
+    </div>
+
+    <div class="cta">
+      <h3>Still have questions?</h3>
+      <p>Our support team is happy to help. Reach out anytime.</p>
+      <a href="mailto:hello@subforme.com">Contact Support</a>
+    </div>
+  </div>
+</body>
+</html>

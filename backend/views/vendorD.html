@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Provider Dashboard — Subforme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #4F46E5; --primary-dark: #3730A3; --primary-light: #EEF2FF;
+      --accent: #F97316;
+      --bg: #F8FAFC; --surface: #fff;
+      --text: #0F172A; --text-2: #64748B; --text-3: #94A3B8;
+      --border: #E2E8F0; --success: #22C55E; --success-light: #F0FDF4;
+      --warning: #F59E0B;
+      --r: 12px; --r-sm: 8px; --r-full: 9999px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.06); --shadow: 0 4px 12px rgba(0,0,0,.08);
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); }
+    a { text-decoration: none; color: inherit; }
+
+    /* NAV */
+    .nav { background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 100; }
+    .nav-inner { max-width: 1200px; margin: auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .logo-wrap { display: flex; align-items: center; gap: 8px; }
+    .logo-box { width: 36px; height: 36px; background: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 1.1rem; }
+    .logo-text { font-size: 1.15rem; font-weight: 700; letter-spacing: -.5px; }
+    .logo-text span { color: var(--primary); }
+    .vendor-badge { background: #FFF7ED; color: var(--accent); font-size: .72rem; font-weight: 700; padding: 4px 10px; border-radius: var(--r-full); border: 1px solid #FED7AA; }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .logout-btn { font-size: .875rem; color: var(--text-2); border: 1px solid var(--border); padding: 6px 14px; border-radius: var(--r-full); cursor: pointer; transition: .15s; background: none; font-family: inherit; }
+    .logout-btn:hover { border-color: #EF4444; color: #EF4444; }
+
+    /* LAYOUT */
+    .container { max-width: 1100px; margin: 40px auto; padding: 0 24px 80px; }
+
+    /* HEADER ROW */
+    .dashboard-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 32px; flex-wrap: wrap; gap: 16px; }
+    .dashboard-title h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -.5px; }
+    .dashboard-title p { font-size: .875rem; color: var(--text-2); margin-top: 4px; }
+
+    /* TOP CARDS */
+    .top-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 36px; }
+    .summary-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 20px; box-shadow: var(--shadow-sm); }
+    .summary-card.add-card { border: 2px dashed var(--border); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; cursor: pointer; transition: .15s; color: var(--text-3); }
+    .summary-card.add-card:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+    .add-icon { font-size: 2rem; line-height: 1; }
+    .add-label { font-size: .82rem; font-weight: 600; }
+    .summary-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-3); margin-bottom: 8px; }
+    .summary-value { font-size: 1.6rem; font-weight: 800; letter-spacing: -.5px; color: var(--text); }
+    .summary-value.green { color: var(--success); }
+    .summary-sub { font-size: .78rem; color: var(--text-2); margin-top: 4px; }
+    .view-link { display: inline-block; margin-top: 10px; font-size: .78rem; font-weight: 600; color: var(--primary); }
+    .view-link:hover { text-decoration: underline; }
+
+    /* SECTION */
+    .category { margin-bottom: 36px; }
+    .category-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .category-header h2 { font-size: 1rem; font-weight: 700; }
+    .category-count { font-size: .78rem; color: var(--text-2); background: var(--bg); border: 1px solid var(--border); padding: 2px 10px; border-radius: var(--r-full); }
+
+    /* VOUCHER GRID */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .voucher { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 16px; box-shadow: var(--shadow-sm); border-top: 3px solid var(--primary); transition: .15s; }
+    .voucher:hover { box-shadow: var(--shadow); }
+    .voucher-title { font-weight: 700; font-size: .9rem; margin-bottom: 10px; }
+    .code { background: var(--bg); border: 1px solid var(--border); padding: 7px 10px; border-radius: var(--r-sm); font-family: 'Courier New', monospace; font-size: .82rem; letter-spacing: 1px; margin-bottom: 6px; transition: filter .2s; }
+    .code.hidden { filter: blur(6px); user-select: none; }
+    .reveal-btn { margin-top: 8px; padding: 7px 12px; border: 1px solid var(--primary); background: transparent; color: var(--primary); border-radius: var(--r-sm); font-size: .78rem; font-weight: 600; cursor: pointer; font-family: inherit; transition: .15s; }
+    .reveal-btn:hover { background: var(--primary); color: #fff; }
+    .status-badge { display: inline-block; font-size: .7rem; font-weight: 600; padding: 2px 8px; border-radius: var(--r-full); margin-bottom: 8px; }
+    .status-active { background: var(--success-light); color: var(--success); }
+    .status-used { background: #F1F5F9; color: var(--text-3); }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="logo-wrap">
+          <div class="logo-box">S</div>
+          <span class="logo-text"><span>Sub</span>forme</span>
+        </div>
+        <span class="vendor-badge">Provider Portal</span>
+      </div>
+      <div class="nav-right">
+        <button class="logout-btn" onclick="window.location.href='/vendor-login'">Log out</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="dashboard-header">
+      <div class="dashboard-title">
+        <h1>Provider Dashboard</h1>
+        <p>Manage your service codes and view redemptions</p>
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="top-row">
+      <div class="summary-card add-card" onclick="alert('Add service — coming soon')">
+        <div class="add-icon">＋</div>
+        <div class="add-label">Add Service</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">Total Earned</div>
+        <div class="summary-value green">₦50,000</div>
+        <div class="summary-sub">All time</div>
+        <a href="#" class="view-link">View breakdown →</a>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">Pending Payout</div>
+        <div class="summary-value">₦20,000</div>
+        <div class="summary-sub">Next payout: Friday</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">Active Codes</div>
+        <div class="summary-value">12</div>
+        <div class="summary-sub">Across all services</div>
+      </div>
+    </div>
+
+    <!-- Hair Services -->
+    <div class="category">
+      <div class="category-header">
+        <h2>✂️ Hair Services</h2>
+        <span class="category-count">2 active</span>
+      </div>
+      <div class="grid">
+        <div class="voucher">
+          <div class="voucher-title">Haircut Booking</div>
+          <div class="status-badge status-active">● Active</div>
+          <div class="code hidden">AUTH-12345</div>
+          <div class="code hidden">REDEEM-67890</div>
+          <button class="reveal-btn">Reveal</button>
+        </div>
+        <div class="voucher">
+          <div class="voucher-title">Braiding Session</div>
+          <div class="status-badge status-active">● Active</div>
+          <div class="code hidden">AUTH-22222</div>
+          <div class="code hidden">REDEEM-99999</div>
+          <button class="reveal-btn">Reveal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spa Services -->
+    <div class="category">
+      <div class="category-header">
+        <h2>💆 Spa Services</h2>
+        <span class="category-count">1 active</span>
+      </div>
+      <div class="grid">
+        <div class="voucher">
+          <div class="voucher-title">Facial Treatment</div>
+          <div class="status-badge status-active">● Active</div>
+          <div class="code hidden">AUTH-55555</div>
+          <div class="code hidden">REDEEM-11111</div>
+          <button class="reveal-btn">Reveal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.reveal-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const codes = btn.parentElement.querySelectorAll('.code')
+        codes.forEach(c => c.classList.toggle('hidden'))
+        btn.textContent = btn.textContent === 'Reveal' ? 'Hide' : 'Reveal'
+      })
+    })
+  </script>
+</body>
+</html>

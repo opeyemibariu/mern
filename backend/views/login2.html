@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vendor Login — Subforme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #4F46E5; --primary-dark: #3730A3; --primary-light: #EEF2FF;
+      --accent: #F97316;
+      --bg: #F8FAFC; --surface: #fff;
+      --text: #0F172A; --text-2: #64748B;
+      --border: #E2E8F0;
+      --r-sm: 8px; --r-full: 9999px;
+      --shadow-lg: 0 10px 30px rgba(0,0,0,.10);
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    a { text-decoration: none; color: inherit; }
+    .nav { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: 1200px; margin: auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .logo-wrap { display: flex; align-items: center; gap: 8px; }
+    .logo-box { width: 36px; height: 36px; background: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 1.1rem; }
+    .logo-text { font-size: 1.15rem; font-weight: 700; letter-spacing: -.5px; }
+    .logo-text span { color: var(--primary); }
+    .nav-link { font-size: .875rem; color: var(--text-2); }
+    .nav-link:hover { color: var(--primary); }
+    .page { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 24px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 36px; width: 100%; max-width: 400px; box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
+    .card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--accent), #F59E0B); }
+    .vendor-badge { display: inline-block; background: #FFF7ED; color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding: 4px 10px; border-radius: var(--r-full); margin-bottom: 14px; border: 1px solid #FED7AA; }
+    .card-title { font-size: 1.4rem; font-weight: 800; letter-spacing: -.5px; margin-bottom: 4px; }
+    .card-sub { font-size: .875rem; color: var(--text-2); margin-bottom: 28px; }
+    .input-group { margin-bottom: 16px; }
+    .input-group label { display: block; font-size: .82rem; font-weight: 600; margin-bottom: 6px; }
+    .input-group input { width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: var(--r-sm); font-size: .9rem; font-family: inherit; background: var(--bg); outline: none; transition: .15s; }
+    .input-group input:focus { border-color: var(--accent); background: var(--surface); }
+    .submit-btn { width: 100%; padding: 13px; background: var(--accent); color: #fff; border: none; border-radius: var(--r-sm); font-size: .95rem; font-weight: 700; cursor: pointer; font-family: inherit; transition: .2s; margin-top: 4px; }
+    .submit-btn:hover { background: #EA6B00; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(249,115,22,.3); }
+    .extra { margin-top: 20px; text-align: center; font-size: .82rem; color: var(--text-2); }
+    .extra a { color: var(--accent); font-weight: 600; }
+    .info-box { background: #FFF7ED; border: 1px solid #FED7AA; border-radius: var(--r-sm); padding: 12px 14px; font-size: .82rem; color: var(--text-2); margin-bottom: 24px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="logo-wrap">
+        <div class="logo-box">S</div>
+        <span class="logo-text"><span>Sub</span>forme</span>
+      </a>
+      <a href="/login" class="nav-link">Customer login →</a>
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="card">
+      <div class="vendor-badge">Provider Portal</div>
+      <h2 class="card-title">Provider Login</h2>
+      <p class="card-sub">Sign in to manage your service codes and redemptions.</p>
+
+      <div class="info-box">
+        ⓘ Provider accounts are created by Subforme admins. Contact us if you need access.
+      </div>
+
+      <form action="/api/v1/auth/vendor-login" method="POST">
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" name="username" placeholder="Your provider username" required />
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="Your password" required />
+        </div>
+        <button type="submit" class="submit-btn">Login to Dashboard</button>
+      </form>
+
+      <div class="extra">
+        <p>Are you a customer? <a href="/login">Customer login →</a></p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

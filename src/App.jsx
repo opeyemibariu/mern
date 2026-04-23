@@ -12,6 +12,8 @@ import Readmore from './components/readmore/Readmore'
 import Bookings from './components/bookings/Bookings'
 import Paid from './components/paid/Paid'
 import Verify from './components/verify/Verify'
+import Login from './components/auth/Login'
+import Register from './components/auth/Register'
 import { Routes, Route } from 'react-router-dom'
 
 function App() {
@@ -35,6 +37,8 @@ function App() {
         <Route path='/bookings' element={<Bookings />} />
         <Route path='/paid' element={<Paid />} />
         <Route path='/verify' element={<Verify />} />
+        <Route path='/login' element={<Login />} />
+        <Route path='/register' element={<Register />} />
       </Routes>
 
       <Spider isOpen={spiderOpen} onClose={() => setSpiderOpen(false)} />
