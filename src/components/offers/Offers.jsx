@@ -2,12 +2,12 @@ import './Offers.css'
 import { Link } from 'react-router-dom'
 
 const providers = [
-  { name: 'Captain Cook', category: 'Food', emoji: '🍽️', from: '500 coins' },
-  { name: 'Meemah Cafe', category: 'Cafe', emoji: '☕', from: '300 coins' },
-  { name: "Forks & Finger", category: 'Food', emoji: '🍽️', from: '400 coins' },
-  { name: 'Mama Ruka', category: 'Groceries', emoji: '🛒', from: '800 coins' },
-  { name: 'Bintinlaye', category: 'Food', emoji: '🍽️', from: '350 coins' },
-  { name: 'Price Mart', category: 'Groceries', emoji: '🛒', from: '600 coins' },
+  { name: 'Captain Cook', category: 'Food', emoji: '🍽️', from: '₦2,500' },
+  { name: 'Meemah Cafe', category: 'Cafe', emoji: '☕', from: '₦1,200' },
+  { name: "Forks & Finger", category: 'Food', emoji: '🍽️', from: '₦1,800' },
+  { name: 'Mama Ruka', category: 'Groceries', emoji: '🛒', from: '₦3,500' },
+  { name: 'Bintinlaye', category: 'Food', emoji: '🍽️', from: '₦1,500' },
+  { name: 'Price Mart', category: 'Groceries', emoji: '🛒', from: '₦4,000' },
 ]
 
 const Offers = () => {
@@ -32,7 +32,7 @@ const Offers = () => {
               <div className="card-category-o">{p.category}</div>
             </div>
             <div className="card-footer-o">
-              <span className="card-price-o">From {p.from}</span>
+              <span className="card-price-o">Bundles from {p.from}</span>
               <Link to="/readmore" className="card-cta-o">View Deal</Link>
             </div>
           </div>

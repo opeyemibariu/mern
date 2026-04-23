@@ -16,33 +16,31 @@ import { Routes, Route } from 'react-router-dom'
 
 function App() {
   const [spiderOpen, setSpiderOpen] = useState(false)
-  const [signoutOpen, setSignoutOpen] = useState(false) // add this
+  const [signoutOpen, setSignoutOpen] = useState(false)
 
   return (
     <>
-        <Header 
-          openSpider={() => setSpiderOpen(true)} 
-          openSignout={() => setSignoutOpen(true)} // pass this down
-        />
+      <Header
+        openSpider={() => setSpiderOpen(true)}
+        openSignout={() => setSignoutOpen(true)}
+      />
 
-        <Routes>
-            <Route path='/' element={ <Content /> } />
-            <Route path='/offers' element={ <Offers /> }  />
-            <Route path='/dashboard' element={ <Dashboard /> }  />
-            <Route path='/subs' element={ <Subs/> }  />
-            {/* Remove this line: <Route path='/signout' element={ <Signout/> }  /> */}
-            <Route path='/voucher' element={ <Voucher/> }  />
-            <Route path='/readmore' element={ <Readmore/> }  />
-            <Route path='/bookings' element={ <Bookings/> }  />
-            <Route path='/paid' element={ <Paid/> }  />
-            <Route path='/verify' element={ <Verify/> }  />
-        </Routes>
+      <Routes>
+        <Route path='/' element={<Content />} />
+        <Route path='/offers' element={<Offers />} />
+        <Route path='/dashboard' element={<Dashboard />} />
+        <Route path='/subs' element={<Subs />} />
+        <Route path='/voucher' element={<Voucher />} />
+        <Route path='/readmore' element={<Readmore />} />
+        <Route path='/bookings' element={<Bookings />} />
+        <Route path='/paid' element={<Paid />} />
+        <Route path='/verify' element={<Verify />} />
+      </Routes>
 
-        {/* Modals live OUTSIDE routes */}
-        <Spider isOpen={spiderOpen} onClose={() => setSpiderOpen(false)} />
-        <Signout isOpen={signoutOpen} onClose={() => setSignoutOpen(false)} />
+      <Spider isOpen={spiderOpen} onClose={() => setSpiderOpen(false)} />
+      <Signout isOpen={signoutOpen} onClose={() => setSignoutOpen(false)} />
 
-        <Footer />
+      <Footer openSpider={() => setSpiderOpen(true)} />
     </>
   )
 }

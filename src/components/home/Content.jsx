@@ -130,7 +130,7 @@ const Main = () => {
             <div className="step">
               <div className="step-num">02</div>
               <h3>Pay once</h3>
-              <p>Pay upfront using your coin balance. No recurring charges, no surprises.</p>
+              <p>Pay upfront in Naira for the bundle. No recurring charges, no surprises.</p>
             </div>
             <div className="step">
               <div className="step-num">03</div>

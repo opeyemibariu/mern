@@ -6,22 +6,20 @@ const Readmore = () => {
     <div className="container-main-r">
       <div className="container-r">
         <div className="hero-r">
-          <div className="hero-r-meta">
-            <span className="hero-r .discount"></span>
-          </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px', marginBottom: '8px' }}>
             <h1>Captain Cook Meal Voucher</h1>
             <span className="discount">40% OFF</span>
           </div>
           <p>Enjoy premium meals at discounted prices at any Captain Cook outlet near you.</p>
-          <div className="price">2,000 <span>coins</span></div>
+          <div className="price">₦2,500 <span>per bundle</span></div>
         </div>
 
         <div className="section-r">
           <h3>What You Get</h3>
           <p>
-            This voucher gives you access to a full meal package including a main dish,
-            drink, and dessert at selected Captain Cook outlets. One code per visit.
+            This bundle gives you 5 single-use service codes for a full meal package — 
+            main dish, drink, and dessert — at selected Captain Cook outlets. 
+            One code per visit, delivered to your email after payment.
           </p>
         </div>
 

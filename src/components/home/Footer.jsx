@@ -1,7 +1,7 @@
 import './Footer.css'
 import { Link } from 'react-router-dom'
 
-const Footer = () => {
+const Footer = ({ openSpider }) => {
   return (
     <footer className="site-footer">
       <div className="footer-inner">
@@ -39,7 +39,12 @@ const Footer = () => {
       </div>
       <div className="footer-bottom">
         <span>© Subforme™ 2026. All rights reserved.</span>
-        <span>Made with care for everyday people.</span>
+        <div className="footer-bottom-right">
+          <span>Made with care for everyday people.</span>
+          <button className="spider-egg" onClick={openSpider} title="You found it 🕷️">
+            🕷️
+          </button>
+        </div>
       </div>
     </footer>
   )
