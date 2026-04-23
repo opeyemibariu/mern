@@ -1,53 +1,75 @@
 .container-p {
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: Arial, sans-serif;
-    /* background: #f4f4f4; */
-    overflow: hidden;
-    position: relative;
-    margin-top: 100px;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  position: relative;
+  overflow: hidden;
 }
-.bg-text-p {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 260px;
-    font-weight: 900;
-    color: rgba(0, 0, 0, 0.08);
-    z-index: 0;
-    user-select: none;
-    pointer-events: none;
+
+.container-p::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(79,70,229,0.08) 0%, transparent 60%);
+  pointer-events: none;
 }
+
 .card-p {
-    position: relative;
-    backdrop-filter: blur(4px);
-    padding: 40px;
-    text-align: center;
-    z-index: 1;
-    max-width: 400px;
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 48px 40px;
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
 }
+
+.success-icon-p {
+  width: 72px;
+  height: 72px;
+  background: var(--success-light);
+  border: 2px solid #BBF7D0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto 20px;
+}
+
 .card-p h1 {
-    margin-bottom: 10px;
-    font-size: 28px;
-    color: #111;
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text);
 }
+
 .card-p p {
-    font-size: 14px;
-    color: #555;
-    margin-bottom: 20px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+  line-height: 1.6;
 }
+
 .btn-p {
-    display: inline-block;
-    padding: 12px 20px;
-    background: #2e7d32;
-    color: #fff;
-    border-radius: 20px;
-    text-decoration: none;
-    font-weight: bold;
+  display: inline-block;
+  padding: 13px 28px;
+  background: var(--primary);
+  color: white;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
 }
+
 .btn-p:hover {
-    background: #256628;
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(79,70,229,0.35);
 }

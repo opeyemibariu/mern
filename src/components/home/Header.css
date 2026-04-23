@@ -1,114 +1,131 @@
-#pad-special {
-    padding-left: 16px;
-    padding-right: 16px;
+.header-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
-.fe {
-    border-radius: 50% 0 50% 0 / 50% 0 50% 0;
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
 }
-.logo {
-    transform: scale(.6, 1.4);
-    font-weight: bold;
-    margin-left: -24px;
+
+.logo-link {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
-.logo span:first-of-type {
-    font-size: 2.4rem;
-    color: orange;
+
+.logo-mark {
+  width: 36px;
+  height: 36px;
+  background: var(--primary);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.5px;
 }
-.logo span:nth-of-type(2) {
-    font-size: 1.6rem;
-    color: red;
+
+.logo-text {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.5px;
 }
-.logo span:nth-of-type(3) {
-    font-size: 1.2rem;
-    color: green;
-    font-family: monospace;
+
+.logo-text span {
+  color: var(--primary);
 }
-.line1 {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 10px 0 0;
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
-.line1 > div:first-child {
-    align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+
+.header-nav a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  transition: all 0.15s ease;
 }
-.line1 > div:last-child > p {
-    padding-bottom: 40px; color: gold; font-family: monospace; visibility: hidden;
+
+.header-nav a:hover {
+  color: var(--text);
+  background: var(--bg);
 }
-nav > ul {
-    display: flex; font-family: monospace; justify-content: space-between; list-style: none;
+
+.header-nav a.active {
+  color: var(--primary) !important;
+  background: var(--primary-light);
 }
-.spider-container {
-    display: flex; flex-direction: column; align-items: flex-start; justify-content: center; flex: 1;
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
 }
-.coins {
-    transform: translate(-16px, -24px); text-align: center; color: black;
+
+.coins-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-light);
+  color: var(--accent);
+  border: 1px solid #FED7AA;
+  border-radius: var(--radius-full);
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
 }
-.line2 {
-    font-size: 1.1rem;
+
+.coins-badge:hover {
+  background: #FEF3C7;
 }
-.over-the-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: monospace;
+
+.coins-icon {
+  font-size: 1rem;
 }
-.entire-nav {
-    display: flex;
-    align-items: center;
-    /* justify-content: flex-start; */
-    flex-direction: column;
-    flex: 6;
-}
-.entire-nav > div {
-    width: 340px;
-}
-.sign-out {
-    color: red;
-    padding: 2px 3px;
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-}
-.liner {
-    width: 100%;
-    margin-top: 4px;
-    /* height: 0; */
-    border: 6px solid black;
-    border-radius: 50%;
-    padding: 10px;
-    border-right-color: transparent;
-    border-left-color: transparent;
-    border-bottom-color: transparent;
-    /* /* background-color: #333; * */
-    /* color: #333; */
-}
-.playy {
-    display: inline-block;
-    /* padding-left: 4px; */
-    color: red;
-    width: 50px;
-    text-align: center;
-}
-.rm {
-    text-decoration: none;
-}
-#rm {
-    text-decoration: none;
-}
+
 .logout-btn {
   background: none;
-  border: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
   cursor: pointer;
-  /* font: inherit; */
-  color: inherit;
-  padding: 0;
+  transition: all 0.15s ease;
+  font-family: inherit;
 }
 
 .logout-btn:hover {
-  text-decoration: underline;
+  border-color: var(--error);
+  color: var(--error);
 }
+
 .disappear-me {
-    display: none;
+  display: none;
 }

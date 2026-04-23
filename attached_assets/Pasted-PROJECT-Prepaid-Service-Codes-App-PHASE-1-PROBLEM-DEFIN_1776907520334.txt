@@ -1,0 +1,54 @@
+PROJECT: Prepaid Service Codes App
+PHASE 1: PROBLEM DEFINITION & REQUIREMENTS
+DATE: April 16, 2026
+
+1. PROBLEM
+People who buy from the same business repeatedly face friction:
+1. Network failures during bank transfers at point of sale
+2. Must carry cash/cards as backup
+3. Payment anxiety while others wait
+4. No way to pre-budget for specific vendors
+
+2. SOLUTION
+Users prepay a provider for N uses. System issues N single-use codes via email. User presents one code, provider redeems it. No payment at point of service.
+
+3. PERSONAS
+1. Ada - Med student: Buys from Foody 3x/day. Network fails at lunch.
+2. Mr Zdb - Car owner: Monthly service. Forgets cash, transfer delays.
+3. Miss Turi - Remote worker: Cafe 3x/week for power. Wants monthly budget.
+4. Uncle B - Shop owner: Bulk groceries monthly from a local vendor.
+
+4. V1 SCOPE
+Include:
+1. Customer browse providers, buy bundles, pay, receive codes via email
+2. Provider dashboard to redeem codes
+3. Admin creates providers and services. No self-registration
+4. Code validation: unused + belongs to provider
+5. No cash refunds. Unused value becomes coins if provider exits
+
+Exclude:
+1. Bank refunds, analytics, multi-location, subscriptions, reviews
+2. In-app code display, OTP(v2 features, gifting, offline mode, games
+
+5. BUSINESS RULES v1
+1. One code = one service unit. No partial redemption.
+2. Codes are single-use. unused → used.
+3. Codes delivered via email only.
+4. Provider can only redeem own codes.
+5. No cash refunds. Unused value converts to coins.
+6. Invite-only providers. Admin creates accounts.
+
+6. SUCCESS CRITERIA v1
+1. Purchase to email delivery <2 minutes
+2. Code redemption <10 seconds
+3. Zero double-spend
+4. Zero cross-provider redemption
+5. Admin adds provider + service <5 minutes
+
+7. RISKS & MITIGATION
+1. Email delay: Use transactional email service, resend button
+2. Provider fraud: Log all redemptions with timestamp
+3. Lost email: Support resends. v2 adds in-app reveal
+4. Provider exit: Void unused codes, credit coins to users
+
+END PHASE 1

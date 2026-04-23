@@ -1,64 +1,101 @@
 .container-main-ve {
-    font-family: Arial, sans-serif;
-    /* background: #f4f4f4; */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin-top: 100px;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 24px;
 }
+
 .container-ve {
-    background: lightgray;
-    padding: 24px;
-    border-radius: 12px;
-    width: 340px;
-    text-align: center;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 380px;
+  box-shadow: var(--shadow);
 }
+
 .container-ve h2 {
-    margin-bottom: 16px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
 }
-.container-ve .input-group {
-    margin-bottom: 12px;
-    text-align: left;
+
+.verify-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
 }
-.container-ve label {
-    font-size: 13px;
-    color: #555;
+
+.input-group {
+  margin-bottom: 14px;
+  text-align: left;
 }
-.container-ve input {
-    width: 100%;
-    padding: 10px;
-    margin-top: 4px;
-    border-radius: 8px;
-    border: 1px solid #ddd;
+
+.input-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
 }
+
+.input-group input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-family: inherit;
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.input-group input:focus {
+  border-color: var(--primary);
+  background: var(--surface);
+}
+
 .container-ve button {
-    margin-top: 10px;
-    width: 100%;
-    padding: 12px;
-    border: none;
-    background: #2e7d32;
-    color: #fff;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
+  margin-top: 8px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease;
 }
+
 .container-ve button:hover {
-    background: #256628;
+  background: var(--primary-dark);
 }
-.container-ve .result {
-    margin-top: 16px;
-    padding: 12px;
-    border-radius: 8px;
-    display: none;
-    font-weight: bold;
+
+.result {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  display: none;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
-.container-ve .valid {
-    background: #e8f5e9;
-    color: #2e7d32;
+
+.valid {
+  background: var(--success-light);
+  color: var(--success);
+  border: 1px solid #BBF7D0;
 }
-.container-ve .invalid {
-    background: #fdecea;
-    color: #e53935;
+
+.invalid {
+  background: #FEF2F2;
+  color: var(--error);
+  border: 1px solid #FECACA;
 }

@@ -1,88 +1,138 @@
 .container-main-s {
-    font-family: Arial, sans-serif;
-    margin: 100px 0;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
 }
-/* VERIFY CARD */
+
 .verify-card-s {
-    background: #eee;
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 24px;
-    border-left: 6px solid #ff9800;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  background: var(--primary-light);
+  border: 1px solid #C7D2FE;
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
 }
+
 .verify-card-s h3 {
-    margin-bottom: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
 }
+
+.verify-card-s p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
 .verify-btn-s {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 10px 14px;
-    background: #111;
-    color: #fff;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: bold;
+  display: inline-block;
+  padding: 10px 20px;
+  background: var(--primary);
+  color: white;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease;
+  flex-shrink: 0;
 }
-/* SECTION */
+
+.verify-btn-s:hover {
+  background: var(--primary-dark);
+}
+
 .section-s {
-    margin-bottom: 28px;
+  margin-bottom: 36px;
 }
+
 .section-s h2 {
-    margin-bottom: 12px;
-    color: #111;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
 }
-/* ROW */
-.section-s .row-s {
-    display: flex;
-    gap: 12px;
-    overflow-x: auto;
+
+.row-s {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
-/* CARD */
-.section-s .card-s {
-    min-width: 180px;
-    background: #eee;
-    border-radius: 10px;
-    padding: 12px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-    border-top: 4px solid #ff9800;
-    flex-shrink: 0;
+
+.row-s::-webkit-scrollbar {
+  display: none;
 }
-/* TITLE */
-.section-s .card-title-s {
-    font-weight: bold;
-    margin-bottom: 6px;
+
+.card-s {
+  min-width: 200px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+  border-top: 3px solid var(--primary);
 }
-/* STATUS */
-.section-s .status-s {
-    font-size: 12px;
-    font-weight: bold;
+
+.card-title-s {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
 }
-.section-s .active-s {
-    color: #2e7d32;
+
+.status-s {
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 12px;
 }
-.section-s .expired-s {
-    color: #e53935;
+
+.active-s {
+  color: var(--success);
 }
-.section-s .code-s {
-    background: #eee;
-    padding: 6px;
-    border-radius: 6px;
-    font-family: monospace;
-    margin-top: 6px;
-    filter: blur(6px);
+
+.expired-s {
+  color: var(--error);
 }
-.section-s .btn-s {
-    margin-top: 8px;
-    padding: 6px;
-    width: 100%;
-    border: none;
-    background: #2e7d32;
-    color: #fff;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 12px;
+
+.code-s {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  font-family: 'Courier New', monospace;
+  font-size: 0.82rem;
+  margin-bottom: 6px;
+  filter: blur(6px);
+  transition: filter 0.2s ease;
+  color: var(--text);
+  letter-spacing: 1px;
 }
-.section-s .btn-s:hover {
-    background: #256628;
+
+.btn-s {
+  margin-top: 10px;
+  padding: 8px;
+  width: 100%;
+  border: 1px solid var(--primary);
+  background: transparent;
+  color: var(--primary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.btn-s:hover {
+  background: var(--primary);
+  color: white;
 }
